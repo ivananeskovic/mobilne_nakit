@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
-import 'package:mobilnenakit/screens/home_screen.dart';
+import 'package:mobilnenakit/screens/root_screen.dart';
+import 'package:mobilnenakit/screens/search_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -28,7 +29,11 @@ class MyApp extends StatelessWidget {
             PointerDeviceKind.trackpad,
           },
         ),
-        home: const HomeScreen(),
+        home: const RootScreen(),
+        routes: {
+          RootScreen.routeName: (context) => const RootScreen(),
+          SearchScreen.routName: (context) => const SearchScreen(),
+        },
       ),
     );
   }

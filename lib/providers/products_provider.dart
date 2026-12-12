@@ -24,6 +24,24 @@ class ProductsProvider with ChangeNotifier {
     return categoryList;
   }
 
+  List<ProductModel> searchQuery({
+    required String searchText,
+    required List<ProductModel> passedList,
+  }) {
+    List<ProductModel> searchList = passedList
+        .where(
+          (element) =>
+              element.productTitle.toLowerCase().contains(
+                searchText.toLowerCase(),
+              ) ||
+              element.productMaterial.toLowerCase().contains(
+                searchText.toLowerCase(),
+              ),
+        )
+        .toList();
+    return searchList;
+  }
+
   // Privremeni podaci dok aplikacija nije povezana sa bazom podataka.
   // Lista je poredjana od najnovijeg ka najstarijem proizvodu.
   List<ProductModel> products = [

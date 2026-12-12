@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/consts/app_constants.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/screens/search_screen.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/widgets/products/ctg_rounded_widget.dart';
 import 'package:mobilnenakit/widgets/products/latest_arrival.dart';
@@ -167,11 +168,17 @@ class HomeScreen extends StatelessWidget {
                       const Flexible(
                         child: TitlesTextWidget(label: "Sva ponuda"),
                       ),
-                      SubtitleTextWidget(
-                        label:
-                            "${productProvider.getProducts.length} proizvoda",
-                        fontSize: 13,
-                        color: Colors.grey,
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, SearchScreen.routName);
+                        },
+                        child: Text(
+                          "Pogledaj sve (${productProvider.getProducts.length})",
+                          style: const TextStyle(
+                            color: AppColors.lightCardColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ],
                   ),
