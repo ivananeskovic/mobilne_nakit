@@ -1,0 +1,95 @@
+import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/services/my_app_functions.dart';
+import 'package:mobilnenakit/widgets/subtitle_text.dart';
+
+class ProductWidget extends StatefulWidget {
+  const ProductWidget({super.key, required this.productId});
+
+  final String productId;
+  @override
+  State<ProductWidget> createState() => _ProductWidgetState();
+}
+
+class _ProductWidgetState extends State<ProductWidget> {
+  @override
+  Widget build(BuildContext context) {
+    final productsProvider = Provider.of<ProductsProvider>(context);
+    final getCurrProduct = productsProvider.findByProductId(widget.productId);
+    return getCurrProduct == null
+        ? const SizedBox.shrink()
+        : Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(18.0),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(18.0),
+                    ),
+                    child: FancyShimmerImage(
+                      imageUrl: getCurrProduct.productImage,
+                      width: double.infinity,
+                      height: double.infinity,
+                      boxFit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        getCurrProduct.productCategory.toUpperCase(),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          letterSpacing: 1.2,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.lightPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        getCurrProduct.productTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          height: 1.2,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      FittedBox(
+                        child: SubtitleTextWidget(
+                          label: MyAppFunctions.formatPrice(
+                            getCurrProduct.productPrice,
+                          ),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.lightCardColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+  }
+}
