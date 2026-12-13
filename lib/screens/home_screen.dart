@@ -8,7 +8,6 @@ import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/screens/search_screen.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/widgets/products/ctg_rounded_widget.dart';
-import 'package:mobilnenakit/widgets/products/latest_arrival.dart';
 import 'package:mobilnenakit/widgets/products/product_widget.dart';
 import 'package:mobilnenakit/widgets/subtitle_text.dart';
 import 'package:mobilnenakit/widgets/title_text.dart';
@@ -76,37 +75,6 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16.0),
-                  // Prednosti prodavnice
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14,
-                      horizontal: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.lightAccentColor,
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: Row(
-                      children: [
-                        _infoItem(
-                          Icons.local_shipping_outlined,
-                          "Brza dostava",
-                          "na kućnu adresu",
-                        ),
-                        _infoItem(
-                          Icons.workspace_premium_outlined,
-                          "Garancija",
-                          "na sav nakit",
-                        ),
-                        _infoItem(
-                          Icons.card_giftcard_outlined,
-                          "Poklon",
-                          "pakovanje",
-                        ),
-                      ],
-                    ),
-                  ),
                   const SizedBox(height: 26.0),
                   // Kategorije
                   const TitlesTextWidget(label: "Kategorije"),
@@ -118,13 +86,7 @@ class HomeScreen extends StatelessWidget {
                       (index) {
                         return Expanded(
                           child: Padding(
-                            padding: EdgeInsets.only(
-                              right:
-                                  index ==
-                                      AppConstants.categoriesList.length - 1
-                                  ? 0
-                                  : 10,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: CategoryRoundedWidget(
                               image: AppConstants.categoriesList[index].image,
                               name: AppConstants.categoriesList[index].name,
@@ -132,32 +94,6 @@ class HomeScreen extends StatelessWidget {
                           ),
                         );
                       },
-                    ),
-                  ),
-                  const SizedBox(height: 26.0),
-                  // Najnovije u ponudi
-                  Visibility(
-                    visible: productProvider.getProducts.isNotEmpty,
-                    child: const TitlesTextWidget(label: "Najnovije u ponudi"),
-                  ),
-                  const SizedBox(height: 10.0),
-                  Visibility(
-                    visible: productProvider.getProducts.isNotEmpty,
-                    child: SizedBox(
-                      height: 236,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        clipBehavior: Clip.none,
-                        itemCount: productProvider.getProducts.length < 6
-                            ? productProvider.getProducts.length
-                            : 6,
-                        itemBuilder: (context, index) {
-                          return ChangeNotifierProvider.value(
-                            value: productProvider.getProducts[index],
-                            child: const LatestArrivalProductsWidget(),
-                          );
-                        },
-                      ),
                     ),
                   ),
                   const SizedBox(height: 26.0),
@@ -238,26 +174,6 @@ class HomeScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.lightPrimary,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Text(
-                  "NOVA KOLEKCIJA",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
               SizedBox(
                 width: contentWidth * 0.55,
                 child: Text(
@@ -289,29 +205,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _infoItem(IconData icon, String title, String subtitle) {
-    return Expanded(
-      child: Column(
-        children: [
-          Icon(icon, color: AppColors.lightCardColor, size: 26),
-          const SizedBox(height: 6),
-          FittedBox(
-            child: Text(
-              title,
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            ),
-          ),
-          FittedBox(
-            child: Text(
-              subtitle,
-              style: const TextStyle(fontSize: 11, color: Colors.grey),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

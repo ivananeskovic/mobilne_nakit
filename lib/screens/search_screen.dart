@@ -85,50 +85,30 @@ class _SearchScreenState extends State<SearchScreen> {
                 children: [
                   const SizedBox(height: 10.0),
                   // Polje za pretragu
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: TextField(
-                      controller: searchTextController,
-                      decoration: InputDecoration(
-                        hintText: "Pretražite nakit ili materijal...",
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                        ),
-                        prefixIcon: const Icon(
-                          Icons.search,
+                  TextField(
+                    controller: searchTextController,
+                    decoration: InputDecoration(
+                      hintText: "Pretražite nakit ili materijal...",
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            FocusScope.of(context).unfocus();
+                            searchTextController.clear();
+                          });
+                        },
+                        child: const Icon(
+                          Icons.clear,
                           color: AppColors.lightCardColor,
                         ),
-                        suffixIcon: searchTextController.text.isEmpty
-                            ? null
-                            : IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    FocusScope.of(context).unfocus();
-                                    searchTextController.clear();
-                                  });
-                                },
-                                icon: const Icon(
-                                  Icons.clear,
-                                  color: AppColors.lightCardColor,
-                                ),
-                              ),
                       ),
-                      onChanged: (value) {
-                        setState(() {});
-                      },
-                      onSubmitted: (value) {
-                        setState(() {});
-                      },
                     ),
+                    onChanged: (value) {
+                      setState(() {});
+                    },
+                    onSubmitted: (value) {
+                      setState(() {});
+                    },
                   ),
                   const SizedBox(height: 14.0),
                   // Filter po kategorijama
@@ -157,25 +137,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   Expanded(
                     child: productListSearch.isEmpty
                         ? const Center(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.search_off_rounded,
-                                  size: 70,
-                                  color: AppColors.lightPrimary,
-                                ),
-                                SizedBox(height: 12),
-                                TitlesTextWidget(
-                                  label: "Nema pronađenih proizvoda",
-                                ),
-                                SizedBox(height: 6),
-                                SubtitleTextWidget(
-                                  label: "Pokušajte sa drugim pojmom",
-                                  fontSize: 14,
-                                  color: Colors.grey,
-                                ),
-                              ],
+                            child: TitlesTextWidget(
+                              label: "Nema pronađenih proizvoda",
                             ),
                           )
                         : GridView.builder(
@@ -213,15 +176,7 @@ class _SearchScreenState extends State<SearchScreen> {
         selected: isSelected,
         showCheckmark: false,
         selectedColor: AppColors.lightCardColor,
-        backgroundColor: Colors.white,
-        side: BorderSide(
-          color: isSelected ? AppColors.lightCardColor : Colors.black12,
-        ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        labelStyle: TextStyle(
-          color: isSelected ? Colors.white : AppColors.lightTextColor,
-          fontWeight: FontWeight.w600,
-        ),
+        labelStyle: TextStyle(color: isSelected ? Colors.white : null),
         onSelected: (_) {
           setState(() {
             selectedCategory = category;

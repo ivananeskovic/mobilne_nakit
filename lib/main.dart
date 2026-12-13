@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/screens/root_screen.dart';
 import 'package:mobilnenakit/screens/search_screen.dart';
 
@@ -33,6 +34,8 @@ class MyApp extends StatelessWidget {
         routes: {
           RootScreen.routeName: (context) => const RootScreen(),
           SearchScreen.routName: (context) => const SearchScreen(),
+          ProductDetailsScreen.routName: (context) =>
+              const ProductDetailsScreen(),
         },
       ),
     );

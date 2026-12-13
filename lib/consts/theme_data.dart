@@ -24,11 +24,9 @@ class Styles {
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.lightTextColor),
-        titleTextStyle: GoogleFonts.playfairDisplay(
-          color: AppColors.lightTextColor,
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 0.5,
+        titleTextStyle: GoogleFonts.greatVibes(
+          color: AppColors.lightCardColor,
+          fontSize: 32,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
