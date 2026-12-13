@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:mobilnenakit/models/order_model.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
+import 'package:mobilnenakit/providers/order_provider.dart';
+import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:uuid/uuid.dart';
 import 'package:mobilnenakit/screens/cart/bottom_checkout.dart';
 import 'package:mobilnenakit/screens/cart/cart_widget.dart';
 import 'package:mobilnenakit/screens/search_screen.dart';
@@ -79,8 +84,33 @@ class _CartScreenState extends State<CartScreen> {
           );
   }
 
-  // Za sada se porudžbina ne čuva (nema baze), samo se prazni korpa.
   Future<void> placeOrder({required CartProvider cartProvider}) async {
+    final productProvider = Provider.of<ProductsProvider>(
+      context,
+      listen: false,
+    );
+    final orderProvider = Provider.of<OrderProvider>(context, listen: false);
+    final user = Provider.of<UserProvider>(context, listen: false).getUserModel;
+    if (user == null) {
+      return;
+    }
+    cartProvider.getCartitems.forEach((key, value) {
+      final getCurrProduct = productProvider.findByProductId(value.productId);
+      orderProvider.addOrder(
+        OrdersModel(
+          orderId: const Uuid().v4(),
+          userId: user.userId,
+          productId: value.productId,
+          productTitle: getCurrProduct!.productTitle,
+          userName: user.userName,
+          price: (double.parse(getCurrProduct.productPrice) * value.quantity)
+              .toString(),
+          imageUrl: getCurrProduct.productImage,
+          quantity: value.quantity.toString(),
+          orderDate: DateTime.now(),
+        ),
+      );
+    });
     cartProvider.clearLocalCart();
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("Hvala! Vaša porudžbina je primljena.")),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
+import 'package:mobilnenakit/providers/order_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
@@ -10,6 +11,7 @@ import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/screens/auth/forgot_password.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/auth/register.dart';
+import 'package:mobilnenakit/screens/inner_screen/orders/orders_screen.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
 import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
@@ -32,6 +34,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => WishlistProvider()),
         ChangeNotifierProvider(create: (_) => ViewedProdProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => OrderProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -56,6 +59,7 @@ class MyApp extends StatelessWidget {
               const ViewedRecentlyScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
           RegisterScreen.routName: (context) => const RegisterScreen(),
+          OrdersScreen.routeName: (context) => const OrdersScreen(),
           ForgotPasswordScreen.routeName: (context) =>
               const ForgotPasswordScreen(),
         },

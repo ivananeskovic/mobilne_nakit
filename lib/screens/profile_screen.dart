@@ -7,6 +7,7 @@ import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/models/user_model.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
+import 'package:mobilnenakit/screens/inner_screen/orders/orders_screen.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
 import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
@@ -96,6 +97,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 5),
                   const TitlesTextWidget(label: "Opšte"),
                   const SizedBox(height: 10),
+                  Visibility(
+                    visible: userModel == null ? false : true,
+                    child: CustomListTile(
+                      imagePath: "${AssetsManager.imagePath}/bag/checkout.png",
+                      text: "Porudžbine",
+                      function: () {
+                        Navigator.pushNamed(context, OrdersScreen.routeName);
+                      },
+                    ),
+                  ),
                   Visibility(
                     visible: userModel == null ? false : true,
                     child: CustomListTile(
