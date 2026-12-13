@@ -2,6 +2,7 @@ import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/services/my_app_functions.dart';
 import 'package:mobilnenakit/widgets/products/heart_btn.dart';
@@ -23,6 +24,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final productsProvider = Provider.of<ProductsProvider>(context);
     String? productId = ModalRoute.of(context)!.settings.arguments as String?;
     final getCurrProduct = productsProvider.findByProductId(productId ?? "");
+    final cartProvider = Provider.of<CartProvider>(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -106,15 +108,34 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         ),
                                       ),
                                       onPressed: () {
-                                        // Korpa se povezuje u narednom koraku.
+                                        if (cartProvider.isProdinCart(
+                                          productId: getCurrProduct.productId,
+                                        )) {
+                                          return;
+                                        }
+                                        cartProvider.addProductToCart(
+                                          productId: getCurrProduct.productId,
+                                        );
                                       },
-                                      icon: const Icon(
-                                        Icons.add_shopping_cart,
+                                      icon: Icon(
+                                        cartProvider.isProdinCart(
+                                              productId:
+                                                  getCurrProduct.productId,
+                                            )
+                                            ? Icons.check
+                                            : Icons.add_shopping_cart,
                                         color: Colors.white,
                                       ),
-                                      label: const Text(
-                                        "Dodaj u korpu",
-                                        style: TextStyle(color: Colors.white),
+                                      label: Text(
+                                        cartProvider.isProdinCart(
+                                              productId:
+                                                  getCurrProduct.productId,
+                                            )
+                                            ? "U korpi"
+                                            : "Dodaj u korpu",
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
                                   ),

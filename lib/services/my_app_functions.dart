@@ -1,4 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:mobilnenakit/services/assets_manager.dart';
+import 'package:mobilnenakit/widgets/subtitle_text.dart';
+
 class MyAppFunctions {
+  static Future<void> showErrorOrWarningDialog({
+    required BuildContext context,
+    required String subtitle,
+    bool isError = true,
+    required Function fct,
+  }) async {
+    await showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.0),
+          ),
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                isError
+                    ? "${AssetsManager.imagePath}/warning.png"
+                    : "${AssetsManager.imagePath}/caution.png",
+                height: 60,
+                width: 60,
+              ),
+              const SizedBox(height: 16.0),
+              SubtitleTextWidget(label: subtitle, fontWeight: FontWeight.w600),
+              const SizedBox(height: 16.0),
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  Visibility(
+                    visible: !isError,
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: const SubtitleTextWidget(
+                        label: "Otkaži",
+                        color: Colors.green,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      fct();
+                      Navigator.pop(context);
+                    },
+                    child: const SubtitleTextWidget(
+                      label: "U redu",
+                      color: Colors.red,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   // "64900.00" -> "64.900 RSD"
   static String formatPrice(String price) {
     final value = double.tryParse(price) ?? 0;

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
+import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/screens/root_screen.dart';
@@ -17,7 +18,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => ProductsProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => ProductsProvider()),
+        ChangeNotifierProvider(create: (_) => CartProvider()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Prodavnica nakita',

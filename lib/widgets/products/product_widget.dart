@@ -2,6 +2,7 @@ import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/services/my_app_functions.dart';
@@ -20,6 +21,7 @@ class _ProductWidgetState extends State<ProductWidget> {
   @override
   Widget build(BuildContext context) {
     final productsProvider = Provider.of<ProductsProvider>(context);
+    final cartProvider = Provider.of<CartProvider>(context);
     final getCurrProduct = productsProvider.findByProductId(widget.productId);
     return getCurrProduct == null
         ? const SizedBox.shrink()
@@ -98,15 +100,51 @@ class _ProductWidgetState extends State<ProductWidget> {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        FittedBox(
-                          child: SubtitleTextWidget(
-                            label: MyAppFunctions.formatPrice(
-                              getCurrProduct.productPrice,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(
+                              child: FittedBox(
+                                child: SubtitleTextWidget(
+                                  label: MyAppFunctions.formatPrice(
+                                    getCurrProduct.productPrice,
+                                  ),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.lightCardColor,
+                                ),
+                              ),
                             ),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.lightCardColor,
-                          ),
+                            Material(
+                              borderRadius: BorderRadius.circular(12.0),
+                              color: AppColors.lightPrimary,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12.0),
+                                onTap: () {
+                                  if (cartProvider.isProdinCart(
+                                    productId: getCurrProduct.productId,
+                                  )) {
+                                    return;
+                                  }
+                                  cartProvider.addProductToCart(
+                                    productId: getCurrProduct.productId,
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(6.0),
+                                  child: Icon(
+                                    cartProvider.isProdinCart(
+                                          productId: getCurrProduct.productId,
+                                        )
+                                        ? Icons.check
+                                        : Icons.add_shopping_cart_outlined,
+                                    size: 18,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
