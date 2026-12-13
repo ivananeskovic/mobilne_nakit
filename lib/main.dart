@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
 import 'package:mobilnenakit/providers/wishlist_provider.dart';
+import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
 import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
@@ -27,6 +29,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => CartProvider()),
         ChangeNotifierProvider(create: (_) => WishlistProvider()),
         ChangeNotifierProvider(create: (_) => ViewedProdProvider()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -40,7 +43,7 @@ class MyApp extends StatelessWidget {
             PointerDeviceKind.trackpad,
           },
         ),
-        home: const RootScreen(),
+        home: const LoginScreen(),
         routes: {
           RootScreen.routeName: (context) => const RootScreen(),
           SearchScreen.routName: (context) => const SearchScreen(),
@@ -49,6 +52,7 @@ class MyApp extends StatelessWidget {
           WishlistScreen.routName: (context) => const WishlistScreen(),
           ViewedRecentlyScreen.routName: (context) =>
               const ViewedRecentlyScreen(),
+          LoginScreen.routeName: (context) => const LoginScreen(),
         },
       ),
     );

@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:mobilnenakit/models/user_model.dart';
+
+class UserProvider with ChangeNotifier {
+  UserModel? userModel;
+  UserModel? get getUserModel {
+    return userModel;
+  }
+
+  // Za sada (bez baze) nalozi se čuvaju u memoriji: email -> lozinka.
+  final Map<String, String> _passwords = {
+    "marija@nakit.rs": "Nakit123!",
+    "admin@nakit.rs": "Admin123!",
+  };
+
+  final Map<String, UserModel> _users = {
+    "marija@nakit.rs": UserModel(
+      userId: "1",
+      userName: "Marija Petrović",
+      userImage: "",
+      userEmail: "marija@nakit.rs",
+      createdAt: DateTime(2026, 11, 1),
+      userCart: [],
+      userWish: [],
+    ),
+    "admin@nakit.rs": UserModel(
+      userId: "2",
+      userName: "Administrator",
+      userImage: "",
+      userEmail: "admin@nakit.rs",
+      createdAt: DateTime(2026, 11, 1),
+      userCart: [],
+      userWish: [],
+    ),
+  };
+
+  bool login({required String email, required String password}) {
+    final key = email.trim().toLowerCase();
+    if (_passwords[key] != password) {
+      return false;
+    }
+    userModel = _users[key];
+    notifyListeners();
+    return true;
+  }
+
+  void logout() {
+    userModel = null;
+    notifyListeners();
+  }
+}

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/models/user_model.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
 import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
+import 'package:mobilnenakit/services/my_app_functions.dart';
 import 'package:mobilnenakit/widgets/subtitle_text.dart';
 import 'package:mobilnenakit/widgets/title_text.dart';
 
@@ -16,6 +21,8 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context);
+    UserModel? userModel = userProvider.getUserModel;
     return Scaffold(
       appBar: AppBar(
         leading: Padding(
@@ -25,46 +32,117 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: const Text("Profil"),
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              const Center(
-                child: CircleAvatar(
-                  radius: 45,
-                  backgroundColor: AppColors.lightAccentColor,
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 50,
-                    color: AppColors.lightCardColor,
-                  ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Visibility(
+              visible: userModel == null ? true : false,
+              child: const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: TitlesTextWidget(
+                  label: "Prijavite se za neograničen pristup",
                 ),
               ),
-              const SizedBox(height: 12),
-              const Center(child: TitlesTextWidget(label: "Dobro došli!")),
-              const SizedBox(height: 20),
-              const Divider(),
-              const SizedBox(height: 5),
-              const TitlesTextWidget(label: "Opšte"),
-              const SizedBox(height: 10),
-              CustomListTile(
-                imagePath: "${AssetsManager.imagePath}/bag/wishlist.png",
-                text: "Lista želja",
-                function: () {
-                  Navigator.pushNamed(context, WishlistScreen.routName);
-                },
+            ),
+            userModel == null
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    child: Row(
+                      children: [
+                        const CircleAvatar(
+                          radius: 30,
+                          backgroundColor: AppColors.lightAccentColor,
+                          child: Icon(
+                            Icons.person_outline,
+                            size: 34,
+                            color: AppColors.lightCardColor,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              TitlesTextWidget(label: userModel.userName),
+                              const SizedBox(height: 6),
+                              SubtitleTextWidget(label: userModel.userEmail),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+            const SizedBox(height: 15),
+            Padding(
+              padding: const EdgeInsets.all(14.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Divider(),
+                  const SizedBox(height: 5),
+                  const TitlesTextWidget(label: "Opšte"),
+                  const SizedBox(height: 10),
+                  Visibility(
+                    visible: userModel == null ? false : true,
+                    child: CustomListTile(
+                      imagePath: "${AssetsManager.imagePath}/bag/wishlist.png",
+                      text: "Lista želja",
+                      function: () {
+                        Navigator.pushNamed(context, WishlistScreen.routName);
+                      },
+                    ),
+                  ),
+                  CustomListTile(
+                    imagePath: "${AssetsManager.imagePath}/profile/repeat.png",
+                    text: "Nedavno pregledano",
+                    function: () {
+                      Navigator.pushNamed(
+                        context,
+                        ViewedRecentlyScreen.routName,
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  const Divider(thickness: 2),
+                ],
               ),
-              CustomListTile(
-                imagePath: "${AssetsManager.imagePath}/profile/repeat.png",
-                text: "Nedavno pregledano",
-                function: () {
-                  Navigator.pushNamed(context, ViewedRecentlyScreen.routName);
+            ),
+            Center(
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  if (userModel == null) {
+                    Navigator.pushNamed(context, LoginScreen.routeName);
+                  } else {
+                    await MyAppFunctions.showErrorOrWarningDialog(
+                      context: context,
+                      subtitle: "Da li ste sigurni da želite da se odjavite?",
+                      isError: false,
+                      fct: () {
+                        userProvider.logout();
+                      },
+                    );
+                    // Posle zatvaranja dijaloga, ako je korisnik odjavljen,
+                    // vraćamo se na prijavu.
+                    if (!context.mounted || userProvider.getUserModel != null) {
+                      return;
+                    }
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      LoginScreen.routeName,
+                      (route) => false,
+                    );
+                  }
                 },
+                icon: Icon(userModel == null ? Icons.login : Icons.logout),
+                label: Text(userModel == null ? "Prijava" : "Odjava"),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
