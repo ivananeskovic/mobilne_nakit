@@ -4,7 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/theme_data.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
+import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
+import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
+import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
 import 'package:mobilnenakit/screens/root_screen.dart';
 import 'package:mobilnenakit/screens/search_screen.dart';
 
@@ -21,6 +25,8 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ProductsProvider()),
         ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => WishlistProvider()),
+        ChangeNotifierProvider(create: (_) => ViewedProdProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -40,6 +46,9 @@ class MyApp extends StatelessWidget {
           SearchScreen.routName: (context) => const SearchScreen(),
           ProductDetailsScreen.routName: (context) =>
               const ProductDetailsScreen(),
+          WishlistScreen.routName: (context) => const WishlistScreen(),
+          ViewedRecentlyScreen.routName: (context) =>
+              const ViewedRecentlyScreen(),
         },
       ),
     );

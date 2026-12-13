@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/providers/wishlist_provider.dart';
 
 class HeartButtonWidget extends StatefulWidget {
   const HeartButtonWidget({
@@ -19,17 +21,24 @@ class HeartButtonWidget extends StatefulWidget {
 class _HeartButtonWidgetState extends State<HeartButtonWidget> {
   @override
   Widget build(BuildContext context) {
+    final wishlistsProvider = Provider.of<WishlistProvider>(context);
     return Container(
       decoration: BoxDecoration(color: widget.bkgColor, shape: BoxShape.circle),
       child: IconButton(
         style: IconButton.styleFrom(elevation: 10),
         onPressed: () {
-          // Lista želja (WishlistProvider) se povezuje u narednom koraku.
+          wishlistsProvider.addOrRemoveFromWishlist(
+            productId: widget.productId,
+          );
         },
         icon: Icon(
-          Icons.favorite_border_outlined,
+          wishlistsProvider.isProdinWishlist(productId: widget.productId)
+              ? Icons.favorite
+              : Icons.favorite_border_outlined,
           size: widget.size,
-          color: AppColors.lightCardColor,
+          color: wishlistsProvider.isProdinWishlist(productId: widget.productId)
+              ? AppColors.lightPrimary
+              : AppColors.lightCardColor,
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/models/product_model.dart';
+import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/services/my_app_functions.dart';
 import 'package:mobilnenakit/widgets/products/heart_btn.dart';
@@ -14,10 +15,14 @@ class LatestArrivalProductsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productModel = Provider.of<ProductModel>(context);
+    final viewedProdProvider = Provider.of<ViewedProdProvider>(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 4.0),
       child: GestureDetector(
         onTap: () async {
+          viewedProdProvider.addOrRemoveFromViewedProd(
+            productId: productModel.productId,
+          );
           await Navigator.pushNamed(
             context,
             ProductDetailsScreen.routName,

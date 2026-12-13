@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/services/my_app_functions.dart';
 import 'package:mobilnenakit/widgets/products/heart_btn.dart';
@@ -22,11 +23,15 @@ class _ProductWidgetState extends State<ProductWidget> {
   Widget build(BuildContext context) {
     final productsProvider = Provider.of<ProductsProvider>(context);
     final cartProvider = Provider.of<CartProvider>(context);
+    final viewedProdProvider = Provider.of<ViewedProdProvider>(context);
     final getCurrProduct = productsProvider.findByProductId(widget.productId);
     return getCurrProduct == null
         ? const SizedBox.shrink()
         : GestureDetector(
             onTap: () async {
+              viewedProdProvider.addOrRemoveFromViewedProd(
+                productId: getCurrProduct.productId,
+              );
               await Navigator.pushNamed(
                 context,
                 ProductDetailsScreen.routName,

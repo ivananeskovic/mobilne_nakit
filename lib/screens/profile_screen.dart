@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
+import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/widgets/subtitle_text.dart';
 import 'package:mobilnenakit/widgets/title_text.dart';
@@ -22,34 +24,72 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         title: const Text("Profil"),
       ),
-      body: const Center(
+      body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                radius: 56,
-                backgroundColor: AppColors.lightAccentColor,
-                child: Icon(
-                  Icons.person_outline,
-                  size: 60,
-                  color: AppColors.lightCardColor,
+              const SizedBox(height: 20),
+              const Center(
+                child: CircleAvatar(
+                  radius: 45,
+                  backgroundColor: AppColors.lightAccentColor,
+                  child: Icon(
+                    Icons.person_outline,
+                    size: 50,
+                    color: AppColors.lightCardColor,
+                  ),
                 ),
               ),
-              SizedBox(height: 24),
-              TitlesTextWidget(label: "Dobro došli!", fontSize: 24),
-              SizedBox(height: 10),
-              SubtitleTextWidget(
-                label: "Ovde će se nalaziti vaš profil, lista želja\ni istorija porudžbina.",
-                fontSize: 15,
-                color: Colors.grey,
-                textAlign: TextAlign.center,
+              const SizedBox(height: 12),
+              const Center(child: TitlesTextWidget(label: "Dobro došli!")),
+              const SizedBox(height: 20),
+              const Divider(),
+              const SizedBox(height: 5),
+              const TitlesTextWidget(label: "Opšte"),
+              const SizedBox(height: 10),
+              CustomListTile(
+                imagePath: "${AssetsManager.imagePath}/bag/wishlist.png",
+                text: "Lista želja",
+                function: () {
+                  Navigator.pushNamed(context, WishlistScreen.routName);
+                },
+              ),
+              CustomListTile(
+                imagePath: "${AssetsManager.imagePath}/profile/repeat.png",
+                text: "Nedavno pregledano",
+                function: () {
+                  Navigator.pushNamed(context, ViewedRecentlyScreen.routName);
+                },
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class CustomListTile extends StatelessWidget {
+  const CustomListTile({
+    super.key,
+    required this.imagePath,
+    required this.text,
+    required this.function,
+  });
+  final String imagePath, text;
+  final Function function;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      onTap: () {
+        function();
+      },
+      title: SubtitleTextWidget(label: text),
+      leading: Image.asset(imagePath, height: 34),
+      trailing: const Icon(Icons.arrow_forward_ios_rounded),
     );
   }
 }
