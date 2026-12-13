@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/models/cart_model.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/services/my_app_functions.dart';
+import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 class CartProvider with ChangeNotifier {
@@ -10,7 +13,19 @@ class CartProvider with ChangeNotifier {
   }
 
   //Local
-  void addProductToCart({required String productId}) {
+  void addProductToCart({
+    required String productId,
+    required BuildContext context,
+  }) {
+    final user = Provider.of<UserProvider>(context, listen: false).getUserModel;
+    if (user == null) {
+      MyAppFunctions.showErrorOrWarningDialog(
+        context: context,
+        subtitle: "Prvo se prijavite",
+        fct: () {},
+      );
+      return;
+    }
     _cartItems.putIfAbsent(
       productId,
       () => CartModel(

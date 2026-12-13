@@ -44,6 +44,31 @@ class UserProvider with ChangeNotifier {
     return true;
   }
 
+  bool register({
+    required String name,
+    required String email,
+    required String password,
+    required String image,
+  }) {
+    final key = email.trim().toLowerCase();
+    if (_passwords.containsKey(key)) {
+      return false;
+    }
+    _passwords[key] = password;
+    _users[key] = UserModel(
+      userId: (_users.length + 1).toString(),
+      userName: name.trim(),
+      userImage: image,
+      userEmail: key,
+      createdAt: DateTime.now(),
+      userCart: [],
+      userWish: [],
+    );
+    userModel = _users[key];
+    notifyListeners();
+    return true;
+  }
+
   void logout() {
     userModel = null;
     notifyListeners();

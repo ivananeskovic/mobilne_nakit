@@ -7,7 +7,9 @@ import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
 import 'package:mobilnenakit/providers/wishlist_provider.dart';
+import 'package:mobilnenakit/screens/auth/forgot_password.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
+import 'package:mobilnenakit/screens/auth/register.dart';
 import 'package:mobilnenakit/screens/inner_screen/product_details.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
 import 'package:mobilnenakit/screens/inner_screen/wishlist.dart';
@@ -53,6 +55,9 @@ class MyApp extends StatelessWidget {
           ViewedRecentlyScreen.routName: (context) =>
               const ViewedRecentlyScreen(),
           LoginScreen.routeName: (context) => const LoginScreen(),
+          RegisterScreen.routName: (context) => const RegisterScreen(),
+          ForgotPasswordScreen.routeName: (context) =>
+              const ForgotPasswordScreen(),
         },
       ),
     );

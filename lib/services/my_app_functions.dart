@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/widgets/subtitle_text.dart';
+import 'package:mobilnenakit/widgets/title_text.dart';
 
 class MyAppFunctions {
   static Future<void> showErrorOrWarningDialog({
@@ -76,5 +77,59 @@ class MyAppFunctions {
       buffer.write(digits[i]);
     }
     return "${buffer.toString()} RSD";
+  }
+
+  static Future<void> imagePickerDialog({
+    required BuildContext context,
+    required Function cameraFCT,
+    required Function galleryFCT,
+    required Function removeFCT,
+  }) async {
+    await showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Center(
+            child: TitlesTextWidget(label: "Izaberite opciju"),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: [
+                TextButton.icon(
+                  onPressed: () {
+                    cameraFCT();
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  icon: const Icon(Icons.camera),
+                  label: const Text("Kamera"),
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    galleryFCT();
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  icon: const Icon(Icons.browse_gallery),
+                  label: const Text("Galerija"),
+                ),
+                TextButton.icon(
+                  onPressed: () {
+                    removeFCT();
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    }
+                  },
+                  icon: const Icon(Icons.remove_circle_outline),
+                  label: const Text("Ukloni"),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

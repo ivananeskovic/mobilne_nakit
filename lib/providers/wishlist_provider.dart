@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/models/wishlist_model.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/services/my_app_functions.dart';
+import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 class WishlistProvider with ChangeNotifier {
@@ -10,7 +13,19 @@ class WishlistProvider with ChangeNotifier {
     return _wishlistItems;
   }
 
-  void addOrRemoveFromWishlist({required String productId}) {
+  void addOrRemoveFromWishlist({
+    required String productId,
+    required BuildContext context,
+  }) {
+    final user = Provider.of<UserProvider>(context, listen: false).getUserModel;
+    if (user == null) {
+      MyAppFunctions.showErrorOrWarningDialog(
+        context: context,
+        subtitle: "Prvo se prijavite",
+        fct: () {},
+      );
+      return;
+    }
     if (_wishlistItems.containsKey(productId)) {
       _wishlistItems.remove(productId);
     } else {

@@ -29,6 +29,7 @@ class _HeartButtonWidgetState extends State<HeartButtonWidget> {
         onPressed: () {
           wishlistsProvider.addOrRemoveFromWishlist(
             productId: widget.productId,
+            context: context,
           );
         },
         icon: Icon(

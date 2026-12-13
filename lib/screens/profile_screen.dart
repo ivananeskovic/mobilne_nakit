@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
@@ -53,14 +56,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Row(
                       children: [
-                        const CircleAvatar(
+                        CircleAvatar(
                           radius: 30,
                           backgroundColor: AppColors.lightAccentColor,
-                          child: Icon(
-                            Icons.person_outline,
-                            size: 34,
-                            color: AppColors.lightCardColor,
-                          ),
+                          backgroundImage: userModel.userImage.isEmpty
+                              ? null
+                              : kIsWeb
+                              ? NetworkImage(userModel.userImage)
+                              : FileImage(File(userModel.userImage)),
+                          child: userModel.userImage.isEmpty
+                              ? const Icon(
+                                  Icons.person_outline,
+                                  size: 34,
+                                  color: AppColors.lightCardColor,
+                                )
+                              : null,
                         ),
                         const SizedBox(width: 10),
                         Expanded(

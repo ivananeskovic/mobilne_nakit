@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/validator.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/screens/auth/forgot_password.dart';
+import 'package:mobilnenakit/screens/auth/register.dart';
 import 'package:mobilnenakit/screens/root_screen.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/services/my_app_functions.dart';
+import 'package:mobilnenakit/widgets/subtitle_text.dart';
 import 'package:mobilnenakit/widgets/title_text.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -162,7 +165,22 @@ class _LoginScreenState extends State<LoginScreen> {
                               return MyValidators.passwordValidator(value);
                             },
                           ),
-                          const SizedBox(height: 32.0),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: () {
+                                Navigator.of(context)
+                                    .pushNamed(ForgotPasswordScreen.routeName);
+                              },
+                              child: const SubtitleTextWidget(
+                                label: "Zaboravili ste lozinku?",
+                                fontSize: 15,
+                                fontStyle: FontStyle.italic,
+                                textDecoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16.0),
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton.icon(
@@ -195,6 +213,29 @@ class _LoginScreenState extends State<LoginScreen> {
                                     .pushNamed(RootScreen.routeName);
                               },
                             ),
+                          ),
+                          const SizedBox(height: 16.0),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              const SubtitleTextWidget(
+                                label: "Novi ste?",
+                                fontSize: 15,
+                              ),
+                              TextButton(
+                                child: const SubtitleTextWidget(
+                                  label: "Registrujte se",
+                                  fontSize: 15,
+                                  fontStyle: FontStyle.italic,
+                                  textDecoration: TextDecoration.underline,
+                                ),
+                                onPressed: () {
+                                  Navigator.of(context)
+                                      .pushNamed(RegisterScreen.routName);
+                                },
+                              ),
+                            ],
                           ),
                         ],
                       ),

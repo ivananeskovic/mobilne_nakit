@@ -133,6 +133,7 @@ class _ProductWidgetState extends State<ProductWidget> {
                                   }
                                   cartProvider.addProductToCart(
                                     productId: getCurrProduct.productId,
+                                    context: context,
                                   );
                                 },
                                 child: Padding(

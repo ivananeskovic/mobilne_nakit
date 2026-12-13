@@ -115,6 +115,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         }
                                         cartProvider.addProductToCart(
                                           productId: getCurrProduct.productId,
+                                          context: context,
                                         );
                                       },
                                       icon: Icon(
