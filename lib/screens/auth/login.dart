@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/validator.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/screens/admin/dashboard_screen.dart';
 import 'package:mobilnenakit/screens/auth/forgot_password.dart';
 import 'package:mobilnenakit/screens/auth/register.dart';
 import 'package:mobilnenakit/screens/root_screen.dart';
@@ -66,9 +67,11 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text("Uspešna prijava")));
+      // Administrator ide na admin panel, korisnik na početnu stranu.
+      final isAdmin = userProvider.getUserModel!.userRole == "admin";
       Navigator.pushNamedAndRemoveUntil(
         context,
-        RootScreen.routeName,
+        isAdmin ? DashboardScreen.routeName : RootScreen.routeName,
         (route) => false,
       );
     }

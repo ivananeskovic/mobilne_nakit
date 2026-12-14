@@ -8,6 +8,11 @@ import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/providers/viewed_recently_provider.dart';
 import 'package:mobilnenakit/providers/wishlist_provider.dart';
+import 'package:mobilnenakit/models/product_model.dart';
+import 'package:mobilnenakit/screens/admin/admin_orders_screen.dart';
+import 'package:mobilnenakit/screens/admin/admin_products_screen.dart';
+import 'package:mobilnenakit/screens/admin/dashboard_screen.dart';
+import 'package:mobilnenakit/screens/admin/edit_upload_product_form.dart';
 import 'package:mobilnenakit/screens/auth/forgot_password.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/auth/register.dart';
@@ -60,6 +65,16 @@ class MyApp extends StatelessWidget {
           LoginScreen.routeName: (context) => const LoginScreen(),
           RegisterScreen.routName: (context) => const RegisterScreen(),
           OrdersScreen.routeName: (context) => const OrdersScreen(),
+          // Admin
+          DashboardScreen.routeName: (context) => const DashboardScreen(),
+          AdminProductsScreen.routeName: (context) =>
+              const AdminProductsScreen(),
+          AdminOrdersScreen.routeName: (context) => const AdminOrdersScreen(),
+          EditOrUploadProductScreen.routeName: (context) =>
+              EditOrUploadProductScreen(
+                productModel:
+                    ModalRoute.of(context)!.settings.arguments as ProductModel?,
+              ),
           ForgotPasswordScreen.routeName: (context) =>
               const ForgotPasswordScreen(),
         },

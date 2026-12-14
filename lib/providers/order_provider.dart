@@ -14,4 +14,10 @@ class OrderProvider with ChangeNotifier {
   List<OrdersModel> findByUserId(String userId) {
     return orders.where((element) => element.userId == userId).toList();
   }
+
+  // Admin
+  void updateStatus({required OrdersModel order, required String status}) {
+    order.orderStatus = status;
+    notifyListeners();
+  }
 }

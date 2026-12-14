@@ -10,6 +10,7 @@ class OrdersModel with ChangeNotifier {
   final String imageUrl;
   final String quantity;
   final DateTime orderDate;
+  String orderStatus;
   OrdersModel({
     required this.orderId,
     required this.userId,
@@ -20,5 +21,6 @@ class OrdersModel with ChangeNotifier {
     required this.imageUrl,
     required this.quantity,
     required this.orderDate,
+    required this.orderStatus,
   });
 }

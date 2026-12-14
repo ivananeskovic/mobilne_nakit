@@ -42,6 +42,25 @@ class ProductsProvider with ChangeNotifier {
     return searchList;
   }
 
+  // Admin
+  void addProduct(ProductModel product) {
+    products.insert(0, product);
+    notifyListeners();
+  }
+
+  void updateProduct(ProductModel product) {
+    final index = products.indexWhere(
+      (element) => element.productId == product.productId,
+    );
+    products[index] = product;
+    notifyListeners();
+  }
+
+  void deleteProduct(String productId) {
+    products.removeWhere((element) => element.productId == productId);
+    notifyListeners();
+  }
+
   // Privremeni podaci dok aplikacija nije povezana sa bazom podataka.
   // Lista je poredjana od najnovijeg ka najstarijem proizvodu.
   List<ProductModel> products = [

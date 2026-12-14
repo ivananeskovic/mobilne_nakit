@@ -96,18 +96,20 @@ class _CartScreenState extends State<CartScreen> {
     }
     cartProvider.getCartitems.forEach((key, value) {
       final getCurrProduct = productProvider.findByProductId(value.productId);
+      if (getCurrProduct == null) return;
       orderProvider.addOrder(
         OrdersModel(
           orderId: const Uuid().v4(),
           userId: user.userId,
           productId: value.productId,
-          productTitle: getCurrProduct!.productTitle,
+          productTitle: getCurrProduct.productTitle,
           userName: user.userName,
           price: (double.parse(getCurrProduct.productPrice) * value.quantity)
               .toString(),
           imageUrl: getCurrProduct.productImage,
           quantity: value.quantity.toString(),
           orderDate: DateTime.now(),
+          orderStatus: "Na čekanju",
         ),
       );
     });

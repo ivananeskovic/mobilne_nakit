@@ -60,6 +60,12 @@ class OrdersWidget extends StatelessWidget {
                     label: "Datum: ${date.day}.${date.month}.${date.year}.",
                     fontSize: 15,
                   ),
+                  const SizedBox(height: 5),
+                  SubtitleTextWidget(
+                    label: "Status: ${ordersModel.orderStatus}",
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ],
               ),
             ),
