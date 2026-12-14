@@ -9,16 +9,16 @@ class UserProvider with ChangeNotifier {
 
   // Za sada (bez baze) nalozi se čuvaju u memoriji: email -> lozinka.
   final Map<String, String> _passwords = {
-    "marija@nakit.rs": "Nakit123!",
+    "ivana@nakit.rs": "Nakit123!",
     "admin@nakit.rs": "Admin123!",
   };
 
   final Map<String, UserModel> _users = {
-    "marija@nakit.rs": UserModel(
+    "ivana@nakit.rs": UserModel(
       userId: "1",
-      userName: "Marija Petrović",
+      userName: "Ivana Nešković",
       userImage: "",
-      userEmail: "marija@nakit.rs",
+      userEmail: "ivana@nakit.rs",
       userRole: "korisnik",
       createdAt: DateTime(2026, 11, 1),
       userCart: [],
