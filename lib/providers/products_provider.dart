@@ -74,7 +74,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Elegantan prsten od belog zlata sa centralnim dijamantom i '
           'isprepletanim krakom posutim sitnim kamenčićima. Idealan za veridbu.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Diamond_engagement_ring_in_a_twist_design.jpg/500px-Diamond_engagement_ring_in_a_twist_design.jpg',
+      productImage: 'assets/user/products/prsten-belo-zlato-dijamant.jpg',
       productQuantity: '5',
       createdAt: DateTime(2026, 12, 10),
     ),
@@ -87,7 +87,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Klasična ogrlica od ručno nanizanih belih bisera. '
           'Bezvremenski komad koji se lako uklapa uz svečanu i svakodnevnu garderobu.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/White_pearl_necklace.jpg/500px-White_pearl_necklace.jpg',
+      productImage: 'assets/user/products/ogrlica-beli-biseri.jpg',
       productQuantity: '8',
       createdAt: DateTime(2026, 12, 9),
     ),
@@ -100,7 +100,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Upečatljive minđuše sa motivom pauna, ukrašene rubinima i '
           'visećim kapima. Savršene za posebne prilike.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Peacock_ruby_stud_earrings_-_lumibella.jpg/500px-Peacock_ruby_stud_earrings_-_lumibella.jpg',
+      productImage: 'assets/user/products/mindjuse-paun-rubini.jpg',
       productQuantity: '6',
       createdAt: DateTime(2026, 12, 8),
     ),
@@ -113,7 +113,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Razigrana srebrna narukvica sa raznobojnim privescima. '
           'Svaki privezak je ručno izrađen, pa je svaki komad jedinstven.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Charm_Bracelet_made_by_SF_Bay_Area_Silver_Clay_Group.jpg/500px-Charm_Bracelet_made_by_SF_Bay_Area_Silver_Clay_Group.jpg',
+      productImage: 'assets/user/products/narukvica-srebro-privesci.jpg',
       productQuantity: '10',
       createdAt: DateTime(2026, 12, 7),
     ),
@@ -126,7 +126,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Prsten od žutog zlata sa četvrtasto brušenim žutim safirom i '
           'nizom dijamanata duž kraka.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Engagement_ring_18K_yellow_gold_with_yellow_sapphire_and_diamonds.jpg/500px-Engagement_ring_18K_yellow_gold_with_yellow_sapphire_and_diamonds.jpg',
+      productImage: 'assets/user/products/prsten-zuti-safir.jpg',
       productQuantity: '3',
       createdAt: DateTime(2026, 12, 6),
     ),
@@ -139,7 +139,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Sitne minđuše na šraf u obliku krunice. Diskretne i razigrane, '
           'za svakodnevno nošenje.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Silver_crown_stud_earrings_and_strawberries_by_ASQ.jpg/500px-Silver_crown_stud_earrings_and_strawberries_by_ASQ.jpg',
+      productImage: 'assets/user/products/mindjuse-krunica.jpg',
       productQuantity: '20',
       createdAt: DateTime(2026, 12, 5),
     ),
@@ -152,7 +152,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Uvijeni srebrni lanac sa ručno izrađenim priveskom ukrašenim '
           'tirkizom.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Silver_necklace_with_a_Chai_Hamsa_pendant%2C_March_2024_15.jpg/500px-Silver_necklace_with_a_Chai_Hamsa_pendant%2C_March_2024_15.jpg',
+      productImage: 'assets/user/products/ogrlica-privezak-tirkiz.jpg',
       productQuantity: '12',
       createdAt: DateTime(2026, 12, 4),
     ),
@@ -163,7 +163,7 @@ class ProductsProvider with ChangeNotifier {
       productCategory: 'Narukvice',
       productMaterial: 'Žuto zlato 14k',
       productDescription: 'Narukvica od zlatnog lančića sa nizom zlatnih privezaka u retro stilu.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gold_charm_bracelet.JPG/500px-Gold_charm_bracelet.JPG',
+      productImage: 'assets/user/products/narukvica-zlato-privesci.jpg',
       productQuantity: '4',
       createdAt: DateTime(2026, 12, 3),
     ),
@@ -176,7 +176,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Moderan širi prsten od belog zlata sa dijamantima utisnutim u '
           'površinu, poput zvezda na nebu.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Starlight_-_white_gold_ring_with_diamonds.jpg/500px-Starlight_-_white_gold_ring_with_diamonds.jpg',
+      productImage: 'assets/user/products/prsten-starlight.jpg',
       productQuantity: '4',
       createdAt: DateTime(2026, 12, 2),
     ),
@@ -189,7 +189,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Minimalističke minđuše u obliku cveta, laganog dizajna, '
           'pogodne za svaki dan.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Stud_earring_flower.JPG/500px-Stud_earring_flower.JPG',
+      productImage: 'assets/user/products/mindjuse-cvet.jpg',
       productQuantity: '25',
       createdAt: DateTime(2026, 12, 1),
     ),
@@ -202,7 +202,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Duge viseće minđuše sa tankom srebrnom šipkicom i sedefnom kapi. '
           'Elegantno izdužuju liniju vrata.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Earrings_1.JPG/500px-Earrings_1.JPG',
+      productImage: 'assets/user/products/mindjuse-visece-kap.jpg',
       productQuantity: '9',
       createdAt: DateTime(2026, 11, 30),
     ),
@@ -215,7 +215,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Duga ogrlica od morskih bisera nepravilnog, baroknog oblika. '
           'Može se nositi jednostruko ili dvostruko.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Long_pearl_necklace_with_cultured_baroque_saltwater_pearls_1.jpg/500px-Long_pearl_necklace_with_cultured_baroque_saltwater_pearls_1.jpg',
+      productImage: 'assets/user/products/ogrlica-barokni-biseri.jpg',
       productQuantity: '5',
       createdAt: DateTime(2026, 11, 28),
     ),
@@ -228,7 +228,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Široka kruta narukvica od srebra sa emajliranom scenom i '
           'ukrasnim ivicama, inspirisana klasičnom umetnošću.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/European_-_Bangle_Bracelet_-_Walters_572143.jpg/500px-European_-_Bangle_Bracelet_-_Walters_572143.jpg',
+      productImage: 'assets/user/products/narukvica-srebro-emajl.jpg',
       productQuantity: '2',
       createdAt: DateTime(2026, 11, 25),
     ),
@@ -241,7 +241,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Tanak prsten od roze zlata sa sitnim dijamantima. '
           'Odličan izbor za burmu ili poklon.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Ad_Astra_-_gold_ring_with_diamonds.jpg/500px-Ad_Astra_-_gold_ring_with_diamonds.jpg',
+      productImage: 'assets/user/products/prsten-ad-astra.jpg',
       productQuantity: '7',
       createdAt: DateTime(2026, 11, 20),
     ),
@@ -254,7 +254,7 @@ class ProductsProvider with ChangeNotifier {
       productDescription:
           'Ogrlica od krupnih zrna ćilibara toplih narandžastih tonova, '
           'sa srebrnim detaljima.',
-      productImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Moroccan_Berber_jewellery%2C_silver_and_amber.jpg/500px-Moroccan_Berber_jewellery%2C_silver_and_amber.jpg',
+      productImage: 'assets/user/products/ogrlica-cilibar.jpg',
       productQuantity: '3',
       createdAt: DateTime(2026, 11, 15),
     ),

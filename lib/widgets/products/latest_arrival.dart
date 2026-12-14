@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
@@ -51,11 +50,16 @@ class LatestArrivalProductsWidget extends StatelessWidget {
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(18.0),
                     ),
-                    child: FancyShimmerImage(
-                      imageUrl: productModel.productImage,
+                    child: Image.asset(
+                      productModel.productImage,
                       height: 140,
                       width: 150,
-                      boxFit: BoxFit.cover,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =>
+                          Image.network(
+                            productModel.productImage,
+                            fit: BoxFit.cover,
+                          ),
                     ),
                   ),
                   Positioned(

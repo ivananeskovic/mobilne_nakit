@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
@@ -31,11 +30,15 @@ class CartWidget extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.0),
-                  child: FancyShimmerImage(
-                    imageUrl: getCurrProduct.productImage,
+                  child: Image.asset(
+                    getCurrProduct.productImage,
                     height: 110,
                     width: 110,
-                    boxFit: BoxFit.cover,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Image.network(
+                      getCurrProduct.productImage,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 10),

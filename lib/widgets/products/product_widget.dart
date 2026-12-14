@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
@@ -60,11 +59,16 @@ class _ProductWidgetState extends State<ProductWidget> {
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(18.0),
                           ),
-                          child: FancyShimmerImage(
-                            imageUrl: getCurrProduct.productImage,
+                          child: Image.asset(
+                            getCurrProduct.productImage,
                             width: double.infinity,
                             height: double.infinity,
-                            boxFit: BoxFit.cover,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Image.network(
+                                  getCurrProduct.productImage,
+                                  fit: BoxFit.cover,
+                                ),
                           ),
                         ),
                         Positioned(

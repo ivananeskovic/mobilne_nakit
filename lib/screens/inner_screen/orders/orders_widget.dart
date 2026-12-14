@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/models/order_model.dart';
@@ -19,11 +18,13 @@ class OrdersWidget extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: FancyShimmerImage(
+            child: Image.asset(
+              ordersModel.imageUrl,
               height: 100,
               width: 100,
-              imageUrl: ordersModel.imageUrl,
-              boxFit: BoxFit.cover,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) =>
+                  Image.network(ordersModel.imageUrl, fit: BoxFit.cover),
             ),
           ),
           Flexible(

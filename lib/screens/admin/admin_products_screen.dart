@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
@@ -30,11 +29,15 @@ class AdminProductsScreen extends StatelessWidget {
             },
             leading: ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: FancyShimmerImage(
-                imageUrl: products[index].productImage,
+              child: Image.asset(
+                products[index].productImage,
                 width: 50,
                 height: 50,
-                boxFit: BoxFit.cover,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Image.network(
+                  products[index].productImage,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             title: TitlesTextWidget(

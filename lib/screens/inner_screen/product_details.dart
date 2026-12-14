@@ -1,4 +1,3 @@
-import 'package:fancy_shimmer_image/fancy_shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
@@ -51,11 +50,16 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         padding: const EdgeInsets.all(12.0),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(24),
-                          child: FancyShimmerImage(
-                            imageUrl: getCurrProduct.productImage,
+                          child: Image.asset(
+                            getCurrProduct.productImage,
                             height: size.height * 0.38,
                             width: double.infinity,
-                            boxFit: BoxFit.cover,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Image.network(
+                                  getCurrProduct.productImage,
+                                  fit: BoxFit.cover,
+                                ),
                           ),
                         ),
                       ),
