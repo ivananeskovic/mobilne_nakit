@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/consts/app_constants.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
+import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/screens/search_screen.dart';
 import 'package:mobilnenakit/services/assets_manager.dart';
 import 'package:mobilnenakit/widgets/products/ctg_rounded_widget.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     final productProvider = Provider.of<ProductsProvider>(context);
+    final user = Provider.of<UserProvider>(context).getUserModel;
     // Na širokim ekranima (npr. u browseru) sadržaj se centrira.
     final double contentWidth = size.width > 1100 ? 1100 : size.width;
     final double bannerHeight = (contentWidth * 0.45).clamp(180.0, 380.0);
@@ -40,9 +42,11 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 4),
-                  const Center(
+                  Center(
                     child: SubtitleTextWidget(
-                      label: "Pronađite nakit za svaku priliku",
+                      label: user == null
+                          ? "Pronađite nakit za svaku priliku"
+                          : "Zdravo, ${user.userName}!",
                       fontSize: 14,
                       color: Colors.grey,
                     ),

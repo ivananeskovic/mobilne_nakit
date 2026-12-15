@@ -66,6 +66,9 @@ class OrdersWidget extends StatelessWidget {
                     label: "Status: ${ordersModel.orderStatus}",
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
+                    color: ordersModel.orderStatus == "Isporučeno"
+                        ? Colors.green
+                        : Colors.orange,
                   ),
                 ],
               ),

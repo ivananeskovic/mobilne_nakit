@@ -126,21 +126,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          "${AssetsManager.imagePath}/logo.png",
-                          height: 60,
-                        ),
-                        const SizedBox(width: 12),
-                        Flexible(
-                          child: Text(
-                            "Prodavnica nakita",
-                            style: Theme.of(context).appBarTheme.titleTextStyle,
-                          ),
-                        ),
-                      ],
+                    Image.asset(
+                      "${AssetsManager.imagePath}/logo.png",
+                      height: 100,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      "Prodavnica nakita",
+                      style: Theme.of(context).appBarTheme.titleTextStyle,
                     ),
                     const SizedBox(height: 16),
                     const Align(
