@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/order_provider.dart';
 import 'package:mobilnenakit/providers/products_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/screens/admin/admin_orders_screen.dart';
 import 'package:mobilnenakit/screens/admin/admin_products_screen.dart';
 import 'package:mobilnenakit/screens/admin/edit_upload_product_form.dart';
@@ -37,6 +39,14 @@ class DashboardScreen extends StatelessWidget {
                 isError: false,
                 fct: () {
                   userProvider.logout();
+                  Provider.of<CartProvider>(
+                    context,
+                    listen: false,
+                  ).clearLocalCart();
+                  Provider.of<WishlistProvider>(
+                    context,
+                    listen: false,
+                  ).clearLocalWishlist();
                 },
               );
               if (!context.mounted || userProvider.getUserModel != null) {

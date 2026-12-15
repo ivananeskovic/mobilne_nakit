@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/models/user_model.dart';
+import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
+import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/inner_screen/orders/orders_screen.dart';
 import 'package:mobilnenakit/screens/inner_screen/view_recently.dart';
@@ -144,6 +146,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       isError: false,
                       fct: () {
                         userProvider.logout();
+                        Provider.of<CartProvider>(
+                          context,
+                          listen: false,
+                        ).clearLocalCart();
+                        Provider.of<WishlistProvider>(
+                          context,
+                          listen: false,
+                        ).clearLocalWishlist();
                       },
                     );
                     // Posle zatvaranja dijaloga, ako je korisnik odjavljen,
