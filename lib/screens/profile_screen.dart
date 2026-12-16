@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
 import 'package:mobilnenakit/models/user_model.dart';
@@ -25,6 +26,25 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  Future<void> localImagePicker() async {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final ImagePicker imagePicker = ImagePicker();
+    await MyAppFunctions.imagePickerDialog(
+      context: context,
+      cameraFCT: () async {
+        final image = await imagePicker.pickImage(source: ImageSource.camera);
+        if (image != null) userProvider.updateImage(image.path);
+      },
+      galleryFCT: () async {
+        final image = await imagePicker.pickImage(source: ImageSource.gallery);
+        if (image != null) userProvider.updateImage(image.path);
+      },
+      removeFCT: () {
+        userProvider.updateImage("");
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
@@ -59,21 +79,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     child: Row(
                       children: [
-                        CircleAvatar(
-                          radius: 30,
-                          backgroundColor: AppColors.lightAccentColor,
-                          backgroundImage: userModel.userImage.isEmpty
-                              ? null
-                              : kIsWeb
-                              ? NetworkImage(userModel.userImage)
-                              : FileImage(File(userModel.userImage)),
-                          child: userModel.userImage.isEmpty
-                              ? const Icon(
-                                  Icons.person_outline,
-                                  size: 34,
-                                  color: AppColors.lightCardColor,
-                                )
-                              : null,
+                        GestureDetector(
+                          onTap: localImagePicker,
+                          child: CircleAvatar(
+                            radius: 30,
+                            backgroundColor: AppColors.lightAccentColor,
+                            backgroundImage: userModel.userImage.isEmpty
+                                ? null
+                                : kIsWeb
+                                ? NetworkImage(userModel.userImage)
+                                : FileImage(File(userModel.userImage)),
+                            child: userModel.userImage.isEmpty
+                                ? const Icon(
+                                    Icons.person_outline,
+                                    size: 34,
+                                    color: AppColors.lightCardColor,
+                                  )
+                                : null,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(

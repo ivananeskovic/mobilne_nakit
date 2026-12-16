@@ -76,4 +76,9 @@ class UserProvider with ChangeNotifier {
     userModel = null;
     notifyListeners();
   }
+
+  void updateImage(String image) {
+    userModel!.userImage = image;
+    notifyListeners();
+  }
 }

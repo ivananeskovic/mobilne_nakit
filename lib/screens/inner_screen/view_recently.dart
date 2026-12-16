@@ -11,6 +11,7 @@ class ViewedRecentlyScreen extends StatelessWidget {
   const ViewedRecentlyScreen({super.key});
 
   @override
+  
   Widget build(BuildContext context) {
     final viewedProdProvider = Provider.of<ViewedProdProvider>(context);
     return viewedProdProvider.getViewedProds.isEmpty
