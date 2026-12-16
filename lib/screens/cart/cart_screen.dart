@@ -40,7 +40,7 @@ class _CartScreenState extends State<CartScreen> {
         : Scaffold(
             bottomSheet: CartBottomSheetWidget(
               function: () async {
-                await placeOrder(cartProvider: cartProvider);
+                await confirmOrder(cartProvider: cartProvider);
               },
             ),
             appBar: AppBar(
@@ -82,6 +82,30 @@ class _CartScreenState extends State<CartScreen> {
               ],
             ),
           );
+  }
+
+  // Pregled porudžbine pre poručivanja
+  Future<void> confirmOrder({required CartProvider cartProvider}) async {
+    final productsProvider = Provider.of<ProductsProvider>(
+      context,
+      listen: false,
+    );
+    String items = "";
+    cartProvider.getCartitems.forEach((key, value) {
+      final product = productsProvider.findByProductId(value.productId);
+      if (product == null) return;
+      items += "${product.productTitle} x ${value.quantity}\n";
+    });
+    final total = cartProvider.getTotal(productsProvider: productsProvider);
+    await MyAppFunctions.showErrorOrWarningDialog(
+      context: context,
+      subtitle:
+          "Pregled porudžbine\n\n$items\nUkupno: ${MyAppFunctions.formatPrice(total.toString())}",
+      isError: false,
+      fct: () {
+        placeOrder(cartProvider: cartProvider);
+      },
+    );
   }
 
   Future<void> placeOrder({required CartProvider cartProvider}) async {

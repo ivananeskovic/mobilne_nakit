@@ -81,7 +81,6 @@ class MyAppFunctions {
 
   static Future<void> imagePickerDialog({
     required BuildContext context,
-    required Function cameraFCT,
     required Function galleryFCT,
     required Function removeFCT,
   }) async {
@@ -95,16 +94,6 @@ class MyAppFunctions {
           content: SingleChildScrollView(
             child: ListBody(
               children: [
-                TextButton.icon(
-                  onPressed: () {
-                    cameraFCT();
-                    if (Navigator.canPop(context)) {
-                      Navigator.pop(context);
-                    }
-                  },
-                  icon: const Icon(Icons.camera),
-                  label: const Text("Kamera"),
-                ),
                 TextButton.icon(
                   onPressed: () {
                     galleryFCT();

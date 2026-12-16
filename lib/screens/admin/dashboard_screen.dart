@@ -7,6 +7,7 @@ import 'package:mobilnenakit/providers/user_provider.dart';
 import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/screens/admin/admin_orders_screen.dart';
 import 'package:mobilnenakit/screens/admin/admin_products_screen.dart';
+import 'package:mobilnenakit/screens/admin/admin_users_screen.dart';
 import 'package:mobilnenakit/screens/admin/edit_upload_product_form.dart';
 import 'package:mobilnenakit/screens/auth/login.dart';
 import 'package:mobilnenakit/screens/profile_screen.dart';
@@ -86,6 +87,13 @@ class DashboardScreen extends StatelessWidget {
             text: "Porudžbine (${orderProvider.getOrders.length})",
             function: () {
               Navigator.pushNamed(context, AdminOrdersScreen.routeName);
+            },
+          ),
+          CustomListTile(
+            imagePath: "${AssetsManager.imagePath}/logo.png",
+            text: "Korisnici (${userProvider.getUsers.length})",
+            function: () {
+              Navigator.pushNamed(context, AdminUsersScreen.routeName);
             },
           ),
         ],

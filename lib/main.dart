@@ -11,6 +11,7 @@ import 'package:mobilnenakit/providers/wishlist_provider.dart';
 import 'package:mobilnenakit/models/product_model.dart';
 import 'package:mobilnenakit/screens/admin/admin_orders_screen.dart';
 import 'package:mobilnenakit/screens/admin/admin_products_screen.dart';
+import 'package:mobilnenakit/screens/admin/admin_users_screen.dart';
 import 'package:mobilnenakit/screens/admin/dashboard_screen.dart';
 import 'package:mobilnenakit/screens/admin/edit_upload_product_form.dart';
 import 'package:mobilnenakit/screens/auth/forgot_password.dart';
@@ -70,6 +71,7 @@ class MyApp extends StatelessWidget {
           AdminProductsScreen.routeName: (context) =>
               const AdminProductsScreen(),
           AdminOrdersScreen.routeName: (context) => const AdminOrdersScreen(),
+          AdminUsersScreen.routeName: (context) => const AdminUsersScreen(),
           EditOrUploadProductScreen.routeName: (context) =>
               EditOrUploadProductScreen(
                 productModel:

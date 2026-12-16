@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 class UserModel with ChangeNotifier {
-  final String userId, userName, userEmail, userRole;
-  String userImage;
+  final String userId, userEmail, userRole;
+  String userName, userImage;
   final DateTime createdAt;
   final List userCart, userWish;
   UserModel({

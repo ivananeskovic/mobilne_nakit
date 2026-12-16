@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobilnenakit/models/user_model.dart';
+import 'package:uuid/uuid.dart';
 
 class UserProvider with ChangeNotifier {
   UserModel? userModel;
@@ -58,7 +59,7 @@ class UserProvider with ChangeNotifier {
     }
     _passwords[key] = password;
     _users[key] = UserModel(
-      userId: (_users.length + 1).toString(),
+      userId: const Uuid().v4(),
       userName: name.trim(),
       userImage: image,
       userEmail: key,
@@ -79,6 +80,20 @@ class UserProvider with ChangeNotifier {
 
   void updateImage(String image) {
     userModel!.userImage = image;
+    notifyListeners();
+  }
+
+  void updateName(String name) {
+    userModel!.userName = name;
+    notifyListeners();
+  }
+
+  // Admin
+  List<UserModel> get getUsers => _users.values.toList();
+
+  void deleteUser(String email) {
+    _users.remove(email);
+    _passwords.remove(email);
     notifyListeners();
   }
 }

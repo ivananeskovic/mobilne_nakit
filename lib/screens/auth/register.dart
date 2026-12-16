@@ -94,10 +94,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final ImagePicker imagePicker = ImagePicker();
     await MyAppFunctions.imagePickerDialog(
       context: context,
-      cameraFCT: () async {
-        _pickedImage = await imagePicker.pickImage(source: ImageSource.camera);
-        setState(() {});
-      },
       galleryFCT: () async {
         _pickedImage = await imagePicker.pickImage(source: ImageSource.gallery);
         setState(() {});

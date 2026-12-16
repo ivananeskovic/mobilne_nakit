@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:mobilnenakit/consts/app_colors.dart';
+import 'package:mobilnenakit/consts/validator.dart';
 import 'package:mobilnenakit/models/user_model.dart';
 import 'package:mobilnenakit/providers/cart_provider.dart';
 import 'package:mobilnenakit/providers/user_provider.dart';
@@ -31,10 +32,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final ImagePicker imagePicker = ImagePicker();
     await MyAppFunctions.imagePickerDialog(
       context: context,
-      cameraFCT: () async {
-        final image = await imagePicker.pickImage(source: ImageSource.camera);
-        if (image != null) userProvider.updateImage(image.path);
-      },
       galleryFCT: () async {
         final image = await imagePicker.pickImage(source: ImageSource.gallery);
         if (image != null) userProvider.updateImage(image.path);
@@ -42,6 +39,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
       removeFCT: () {
         userProvider.updateImage("");
       },
+    );
+  }
+
+  Future<void> editName() async {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final formKey = GlobalKey<FormState>();
+    String name = userProvider.getUserModel!.userName;
+    await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Izmena imena"),
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            initialValue: name,
+            onChanged: (value) => name = value.trim(),
+            validator: (value) => MyValidators.displayNamevalidator(name),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Otkaži"),
+          ),
+          TextButton(
+            onPressed: () {
+              if (!formKey.currentState!.validate()) return;
+              userProvider.updateName(name);
+              Navigator.pop(context);
+            },
+            child: const Text("Sačuvaj"),
+          ),
+        ],
+      ),
     );
   }
 
@@ -108,6 +139,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               SubtitleTextWidget(label: userModel.userEmail),
                             ],
                           ),
+                        ),
+                        IconButton(
+                          onPressed: editName,
+                          icon: const Icon(Icons.edit_outlined),
                         ),
                       ],
                     ),
